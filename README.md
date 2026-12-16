@@ -1,27 +1,34 @@
-# mcp-use Quickstart — Connect Any LLM to Any MCP Server
+# Connect a language model to an MCP server with mcp-use
 
-MCP servers give LLMs tools (filesystem, browsers, APIs...), but most clients lock you into a specific vendor app. [mcp-use](https://github.com/mcp-use/mcp-use) is an open-source library that connects **any** LangChain-compatible LLM to **any** MCP server in three steps:
+Use [mcp-use](https://github.com/mcp-use/mcp-use) to let a language
+model list files through a Model Context Protocol (MCP) server.
+[agent.py](agent.py) loads the server configuration, constructs a
+`ChatOpenAI` client and gives `MCPAgent` up to 15 steps to complete the task.
 
-1. Describe your MCP server(s) in a config dict/JSON (`mcp_config.json` — demo uses the filesystem server over `/tmp`).
-2. Pick your LLM (`ChatOpenAI`, `ChatAnthropic`, `ChatOllama` for fully local, ...).
-3. Wrap both in an `MCPAgent` and `run()` a natural-language task.
+![Connect a language model to an MCP server with mcp-use · Architecture and data flow](docs/architecture.svg)
 
-## Run
+## Run the example
+
+1. Install Python and Node.js. The filesystem server starts through `npx`.
+2. Open [mcp_config.json](mcp_config.json). Replace `/tmp` with the
+   absolute path to a dedicated test directory containing only sample
+   files. The configured model may receive directory listings.
+3. Set `OPENAI_API_KEY` in your environment for the default model.
+4. From the repository root, install the Python packages and run the agent.
 
 ```bash
-pip install -r requirements.txt
-export OPENAI_API_KEY="sk-..."   # placeholder - use your own key (never commit keys)
+python -m pip install -r requirements.txt
 python agent.py
 ```
 
-Node.js is required (`npx` launches the demo MCP server).
+## Use a local model
 
-### Fully local variant
-
-```python
-from langchain_ollama import ChatOllama
-llm = ChatOllama(model="llama3.1")
-```
+With Ollama running and `llama3.1` available, install the optional adapter
+with `python -m pip install langchain-ollama`. In `agent.py` replace the
+`ChatOpenAI` import with `from langchain_ollama import ChatOllama` and
+replace the model assignment inside `main()` with
+`llm = ChatOllama(model="llama3.1")`. This variant uses the local model
+without an OpenAI key.
 
 ## Links
 

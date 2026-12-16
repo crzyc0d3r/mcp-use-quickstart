@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="593" height="588" viewBox="0 0 593 588" role="img" aria-labelledby="title description">
+  <title id="title">Connect a language model to an MCP server with mcp-use · Architecture and data flow</title>
+  <desc id="description">LangChain-compatible model → MCPAgent. mcp_config.json → Filesystem server via npx Demo root /tmp. Filesystem server via npx Demo root /tmp ↔ MCPAgent. Natural-language task → MCPAgent. MCPAgent → Return the result.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-file" class="glyph"><path d="M4 10h16l5 6h19v25H4ZM4 22h40M12 31h13"/></g>
+  </defs>
+  <rect x="1" y="1" width="591" height="586" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M128.31,76.2 C118.91,89.47 109.84,105.1 105,121.01 82.43,195.16 91.9,286.32 101.18,340.66" class="edge-bg"/><path d="M128.31,76.2 C118.91,89.47 109.84,105.1 105,121.01 82.43,195.16 91.9,286.32 101.18,340.66" class="edge"/><polygon class="arrow" points="104.72,339.99 103.01,350.76 97.63,341.27"/></g>
+    <g class="gray"><path d="M385.04,72.47 C367.62,84.88 347.56,99.17 328.89,112.48" class="edge-bg"/><path d="M385.04,72.47 C367.62,84.88 347.56,99.17 328.89,112.48" class="edge"/><polygon class="arrow" points="331.16,115.29 320.68,118.33 326.98,109.41"/></g>
+    <g class="gray"><path d="M175.11,205.27 C161.28,215.68 148.48,227.91 139,242.01 119.52,271 112.81,310.15 110.81,340.61" class="edge-bg"/><path d="M175.11,205.27 C161.28,215.68 148.48,227.91 139,242.01 119.52,271 112.81,310.15 110.81,340.61" class="edge"/><polygon class="arrow" points="114.42,340.72 110.35,350.85 107.21,340.4"/><polygon class="arrow" points="172.66,202.59 183.16,199.59 176.82,208.48"/></g>
+    <g class="gray"><path d="M234.19,310.31 C215.92,321.84 195.21,334.89 176.07,346.97" class="edge-bg"/><path d="M234.19,310.31 C215.92,321.84 195.21,334.89 176.07,346.97" class="edge"/><polygon class="arrow" points="178.04,349.99 167.4,352.43 174.19,343.89"/></g>
+    <g class="gray"><path d="M111,423.31 C111,432.86 111,443.45 111,453.67" class="edge-bg"/><path d="M111,423.31 C111,432.86 111,443.45 111,453.67" class="edge"/><polygon class="arrow" points="114.6,453.49 111,463.79 107.39,453.49"/></g>
+    <g class="ink"><rect class="node" x="23.5" y="0" width="273" height="76" rx="14"/><circle class="well" cx="54.5" cy="38" r="20"/><use xlink:href="#i-chip" transform="translate(41.3,24.8) scale(.55)"/><text x="181" y="32.5" class="main">LangChain-compatible</text><text x="181" y="55.5" class="main">model</text></g>
+    <g class="violet"><rect class="node" x="26" y="355" width="170" height="68" rx="14"/><circle class="well" cx="57" cy="389" r="20"/><use xlink:href="#i-chip" transform="translate(43.8,375.8) scale(.55)"/><text x="132" y="395" class="main">MCPAgent</text></g>
+    <g class="ink"><rect class="node" x="323.5" y="4" width="217" height="68" rx="14"/><circle class="well" cx="354.5" cy="38" r="20"/><use xlink:href="#i-file" transform="translate(341.3,24.8) scale(.55)"/><text x="453" y="44" class="main">mcp_config.json</text></g>
+    <g class="violet"><rect class="node" x="119" y="121.01" width="292" height="76" rx="14"/><circle class="well" cx="150" cy="159.01" r="20"/><use xlink:href="#i-chip" transform="translate(136.8,145.81) scale(.55)"/><text x="286" y="153.51" class="main">Filesystem server via npx</text><text x="286" y="176.51" class="sub">Demo root /tmp</text></g>
+    <g class="ink"><rect class="node" x="152" y="242.01" width="270" height="68" rx="14"/><circle class="well" cx="183" cy="276.01" r="20"/><use xlink:href="#i-doc" transform="translate(169.8,262.81) scale(.55)"/><text x="308" y="282.01" class="main">Natural-language task</text></g>
+    <g class="ink"><rect class="node" x="0" y="468" width="222" height="68" rx="14"/><circle class="well" cx="31" cy="502" r="20"/><use xlink:href="#i-check" transform="translate(17.8,488.8) scale(.55)"/><text x="132" y="508" class="main">Return the result</text></g>
+  </g>
+</svg>
